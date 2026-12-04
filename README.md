@@ -1,6 +1,6 @@
 # AllPitch
 
-A free pitch shifter for vocals and samples, by ION Plugins. AU and VST3 for Mac.
+A free pitch shifter for vocals and samples, by ION Plugins. AU and VST3 for Mac, VST3 for Windows.
 
 Download the installer at https://ionplugins.pages.dev/allpitch. This repository is the source code of that download.
 
@@ -32,6 +32,19 @@ The plugins end up in `build/AllPitch_artefacts/Release/`. Copy `AU/AllPitch.com
 `-DALLPITCH_PORTABLE_RUBBERBAND=ON` downloads Rubber Band 4.0.0 and builds it into the plugin. This is how the
 released installer is built. Without it, the build links Homebrew's `rubberband` instead (`brew install rubberband`).
 Set `-DJUCE_PATH=...` if JUCE is somewhere other than `~/JUCE`.
+
+## Building on Windows
+
+You need CMake 3.22 or newer, Visual Studio 2022 or newer with the C++ tools, Git and JUCE 8.0.13.
+
+```bat
+git clone --branch 8.0.13 https://github.com/juce-framework/JUCE.git C:\JUCE
+cmake -S . -B build -A x64 -DJUCE_PATH=C:\JUCE -DALLPITCH_PORTABLE_RUBBERBAND=ON
+cmake --build build --config Release --target AllPitch_VST3
+```
+
+The plugin ends up in `build\AllPitch_artefacts\Release\VST3\AllPitch.vst3`. Copy that folder to
+`C:\Program Files\Common Files\VST3`. The Windows installer on the site is this build, packaged with Inno Setup.
 
 ## License
 
