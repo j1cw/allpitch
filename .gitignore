@@ -1,0 +1,20 @@
+# Build output — never commit these
+build/
+
+# macOS system files
+.DS_Store
+**/.DS_Store
+
+# VS Code settings (optional — remove this line if you want to share settings)
+.vscode/
+
+# Xcode leftovers
+*.xcodeproj
+*.xcworkspace
+DerivedData/
+
+# CMake cache files
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
